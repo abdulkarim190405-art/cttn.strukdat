@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catatan Struktur Data - Abdul Karim</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        pre, code { font-family: 'Fira Code', monospace; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen antialiased selection:bg-indigo-500 selection:text-white">
+
+    <header class="py-12 px-4 max-w-5xl mx-auto text-center border-b border-slate-800">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 rounded-full text-xs font-semibold uppercase tracking-wider mb-4">
+            📚 Repositori Catatan Kuliah Lengkap
+        </div>
+        <h1 class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-indigo-400 tracking-tight">
+            Catatan Struktur Data
+        </h1>
+        <p class="text-slate-400 mt-3 text-lg font-medium">Oleh: <span class="text-indigo-400 font-semibold">Abdul Karim</span></p>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-12">
+        
+        <div id="main-menu" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <div onclick="openNote('stack')" class="group bg-slate-800/50 border border-slate-700/50 hover:border-indigo-500/50 p-6 rounded-2xl shadow-xl hover:shadow-indigo-500/5 cursor-pointer transform hover:-translate-y-2 transition-all duration-300">
+                <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold text-lg group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300 mb-4">01</div>
+                <h3 class="text-xl font-bold text-white group-hover:text-indigo-400 transition-colors duration-200">Stack</h3>
+                <p class="text-slate-400 text-sm mt-2">Prinsip LIFO, push/pop, pendalaman menyeluruh & implementasi OOP.</p>
+            </div>
+
+            <div onclick="openNote('queue')" class="group bg-slate-800/50 border border-slate-700/50 hover:border-indigo-500/50 p-6 rounded-2xl shadow-xl hover:shadow-indigo-500/5 cursor-pointer transform hover:-translate-y-2 transition-all duration-300">
+                <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold text-lg group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300 mb-4">02</div>
+                <h3 class="text-xl font-bold text-white group-hover:text-indigo-400 transition-colors duration-200">Queue</h3>
+                <p class="text-slate-400 text-sm mt-2">Prinsip FIFO, struktur antrean linear dasar & simulasi ticketing real-time.</p>
+            </div>
+
+            <div onclick="openNote('deque')" class="group bg-slate-800/50 border border-slate-700/50 hover:border-indigo-500/50 p-6 rounded-2xl shadow-xl hover:shadow-indigo-500/5 cursor-pointer transform hover:-translate-y-2 transition-all duration-300">
+                <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold text-lg group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300 mb-4">03</div>
+                <h3 class="text-xl font-bold text-white group-hover:text-indigo-400 transition-colors duration-200">Deque</h3>
+                <p class="text-slate-400 text-sm mt-2">Double-Ended Queue, kebebasan akses data dua arah ujung depan & belakang.</p>
+            </div>
+
+            <div onclick="openNote('infix')" class="group bg-slate-800/50 border border-slate-700/50 hover:border-indigo-500/50 p-6 rounded-2xl shadow-xl hover:shadow-indigo-500/5 cursor-pointer transform hover:-translate-y-2 transition-all duration-300">
+                <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold text-lg group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300 mb-4">04</div>
+                <h3 class="text-xl font-bold text-white group-hover:text-indigo-400 transition-colors duration-200">Konversi Infix</h3>
+                <p class="text-slate-400 text-sm mt-2">Parsing notasi matematika ke Postfix/Prefix menggunakan peran Stack.</p>
+            </div>
+
+            <div onclick="openNote('bubble')" class="group bg-slate-800/50 border border-slate-700/50 hover:border-indigo-500/50 p-6 rounded-2xl shadow-xl hover:shadow-indigo-500/5 cursor-pointer transform hover:-translate-y-2 transition-all duration-300">
+                <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold text-lg group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300 mb-4">05</div>
+                <h3 class="text-xl font-bold text-white group-hover:text-indigo-400 transition-colors duration-200">Bubble Sort</h3>
+                <p class="text-slate-400 text-sm mt-2">Analisis kompleksitas pengurutan gelembung konvensional & optimasi bendera.</p>
+            </div>
+
+            <div onclick="openNote('selection')" class="group bg-slate-800/50 border border-slate-700/50 hover:border-indigo-500/50 p-6 rounded-2xl shadow-xl hover:shadow-indigo-500/5 cursor-pointer transform hover:-translate-y-2 transition-all duration-300">
+                <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold text-lg group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300 mb-4">06</div>
+                <h3 class="text-xl font-bold text-white group-hover:text-indigo-400 transition-colors duration-200">Selection Sort</h3>
+                <p class="text-slate-400 text-sm mt-2">Mekanisme pemindaian linier bertahap mengekstrak nilai minimum objek.</p>
+            </div>
+
+            <div onclick="openNote('insertion')" class="group bg-slate-800/50 border border-slate-700/50 hover:border-indigo-500/50 p-6 rounded-2xl shadow-xl hover:shadow-indigo-500/5 cursor-pointer transform hover:-translate-y-2 transition-all duration-300">
+                <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold text-lg group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300 mb-4">07</div>
+                <h3 class="text-xl font-bold text-white group-hover:text-indigo-400 transition-colors duration-200">Insertion Sort</h3>
+                <p class="text-slate-400 text-sm mt-2">Cara kerja analogi tumpukan kartu remi, penyisipan elemen dinamis terurut.</p>
+            </div>
+
+            <div onclick="openNote('merge')" class="group bg-slate-800/50 border border-slate-700/50 hover:border-indigo-500/50 p-6 rounded-2xl shadow-xl hover:shadow-indigo-500/5 cursor-pointer transform hover:-translate-y-2 transition-all duration-300">
+                <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold text-lg group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300 mb-4">08</div>
+                <h3 class="text-xl font-bold text-white group-hover:text-indigo-400 transition-colors duration-200">Merge Sort</h3>
+                <p class="text-slate-400 text-sm mt-2">Strategi Divide and Conquer, pembelahan rekursif berkinerja tinggi O(N log N).</p>
+            </div>
+
+            <div onclick="openNote('quick')" class="group bg-slate-800/50 border border-slate-700/50 hover:border-indigo-500/50 p-6 rounded-2xl shadow-xl hover:shadow-indigo-500/5 cursor-pointer transform hover:-translate-y-2 transition-all duration-300">
+                <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold text-lg group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300 mb-4">09</div>
+                <h3 class="text-xl font-bold text-white group-hover:text-indigo-400 transition-colors duration-200">Quick Sort</h3>
+                <p class="text-slate-400 text-sm mt-2">Pemilihan Pivot point strategis untuk mempartisi data secara instan.</p>
+            </div>
+
+            <div onclick="openNote('chaining')" class="group bg-slate-800/50 border border-slate-700/50 hover:border-indigo-500/50 p-6 rounded-2xl shadow-xl hover:shadow-indigo-500/5 cursor-pointer transform hover:-translate-y-2 transition-all duration-300">
+                <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold text-lg group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300 mb-4">10</div>
+                <h3 class="text-xl font-bold text-white group-hover:text-indigo-400 transition-colors duration-200">Chaining</h3>
+                <p class="text-slate-400 text-sm mt-2">Resolusi tabrakan (Collision) tabel Hash menggunakan struktur array list.</p>
+            </div>
+
+            <div onclick="openNote('linear')" class="group bg-slate-800/50 border border-slate-700/50 hover:border-indigo-500/50 p-6 rounded-2xl shadow-xl hover:shadow-indigo-500/5 cursor-pointer transform hover:-translate-y-2 transition-all duration-300">
+                <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold text-lg group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300 mb-4">11</div>
+                <h3 class="text-xl font-bold text-white group-hover:text-indigo-400 transition-colors duration-200">Linear Probing</h3>
+                <p class="text-slate-400 text-sm mt-2">Open Addressing: Teknik mencari slot kosong berurutan sekuensial (+1).</p>
+            </div>
+
+            <div onclick="openNote('quadratic')" class="group bg-slate-800/50 border border-slate-700/50 hover:border-indigo-500/50 p-6 rounded-2xl shadow-xl hover:shadow-indigo-500/5 cursor-pointer transform hover:-translate-y-2 transition-all duration-300">
+                <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold text-lg group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300 mb-4">12</div>
+                <h3 class="text-xl font-bold text-white group-hover:text-indigo-400 transition-colors duration-200">Quadratic Probing</h3>
+                <p class="text-slate-400 text-sm mt-2">Pemberantasan isu clustering data lewat pola interval kuadratik melompat.</p>
+            </div>
+
+            <div onclick="openNote('linkedlist')" class="group bg-slate-800/50 border border-slate-700/50 hover:border-indigo-500/50 p-6 rounded-2xl shadow-xl hover:shadow-indigo-500/5 cursor-pointer transform hover:-translate-y-2 transition-all duration-300">
+                <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold text-lg group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300 mb-4">13</div>
+                <h3 class="text-xl font-bold text-white group-hover:text-indigo-400 transition-colors duration-200">Linked List</h3>
+                <p class="text-slate-400 text-sm mt-2">Alokasi rantai memori dinamis bertipe data Node pointer penunjuk.</p>
+            </div>
+
+            <div onclick="openNote('tree')" class="group bg-slate-800/50 border border-slate-700/50 hover:border-indigo-500/50 p-6 rounded-2xl shadow-xl hover:shadow-indigo-500/5 cursor-pointer transform hover:-translate-y-2 transition-all duration-300">
+                <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold text-lg group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300 mb-4">14</div>
+                <h3 class="text-xl font-bold text-white group-hover:text-indigo-400 transition-colors duration-200">Tree</h3>
+                <p class="text-slate-400 text-sm mt-2">Struktur non-linear hierarkis, pemahaman mendasar komponen Root & Leaf.</p>
+            </div>
+        </div>
+
+        <div id="note-viewer" class="hidden max-w-4xl mx-auto bg-slate-800 border border-slate-700 p-6 md:p-10 rounded-3xl shadow-2xl relative">
+            <button onclick="closeNote()" class="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300 bg-indigo-500/10 hover:bg-indigo-500/20 px-4 py-2 rounded-xl transition-all duration-200 cursor-pointer">
+                ← Kembali ke Daftar Materi
+            </button>
+
+            <article id="note-content" class="space-y-8">
+                </article>
+        </div>
+    </main>
+
+    <script>
+        const databaseCatatan = {
+            stack: {
+                title: "01. Stack (Tumpukan Data)",
+                teori: "Stack (Tumpukan) merupakan struktur data linear berkarakteristik khusus yang beroperasi mengikuti patokan asas <strong>LIFO (Last In First Out)</strong>. Artinya, elemen data yang dimasukkan paling akhir ke dalam memori internal objek akan menjadi komponen utama yang diproses atau dikeluarkan pertama kali. Analogi dunia nyata yang paling representatif untuk menggambarkan struktur ini adalah tumpukan piring makan di kafetaria atau tumpukan buku di atas meja, di mana kita hanya bisa menaruh atau mengambil komponen dari ujung paling atas (top).",
+                code1: `stack_dasar = []
+
+# Operasi Push data
+stack_dasar.append("Buku Struktur Data")
+stack_dasar.append("Buku Algoritma")
+stack_dasar.append("Buku Python")
+print("Kondisi Tumpukan awal:", stack_dasar)
+
+# Operasi Peek
+print("Elemen Teratas:", stack_dasar[-1])
+
+# Operasi Pop
+print("Data dikeluarkan:", stack_dasar.pop())
+print("Kondisi Tumpukan akhir:", stack_dasar)`,
+                output1: `Kondisi Tumpukan awal: ['Buku Struktur Data', 'Buku Algoritma', 'Buku Python']
+Elemen Teratas: Buku Python
+Data dikeluarkan: Buku Python
+Kondisi Tumpukan akhir: ['Buku Struktur Data', 'Buku Algoritma']`,
+                code2: `class StackMateri:
+    def __init__(self):
+        self.items = []
+    def is_empty(self):
+        return len(self.items) == 0
+    def push(self, item):
+        self.items.append(item)
+        print(f"[PUSH] Menambahkan: {item}")
+    def pop(self):
+        if self.is_empty():
+            return "Galat: Tumpukan Kosong!"
+        return self.items.pop()
+
+fitur_undo = StackMateri()
+fitur_undo.push("Ketik teks kalimat pertama")
+fitur_undo.push("Sisipkan Gambar.jpg")
+print("[POP] Aksi dibatalkan:", fitur_undo.pop())`,
+                output2: `[PUSH] Menambahkan: Ketik teks kalimat pertama
+[PUSH] Menambahkan: Sisipkan Gambar.jpg
+[POP] Aksi dibatalkan: Sisipkan Gambar.jpg`
+            },
+            queue: {
+                title: "02. Queue (Antrean Linear)",
+                teori: "Berbeda bertolak belakang dengan susunan tumpukan, objek Queue (Antrean) mengadopsi kerangka kerja seimbang berbasis asas <strong>FIFO (First In First Out)</strong>. Karakter utama arsitektur ini menjamin bahwa setiap entitas data yang pertama kali datang mengantre di memori, akan dieksekusi dan dikeluarkan terlebih dahulu di ujung barisan. Operasi ini melibatkan manipulasi dua penunjuk arah memori secara aktif, yakni penunjuk **Front** (pintu keluar kepala antrean) dan **Rear/Back** (pintu masuk ekor antrean).",
+                code1: `from collections import deque
+
+antrean_bank = deque()
+
+# Mengantrekan nasabah (Enqueue)
+antrean_bank.append("Nasabah A")
+antrean_bank.append("Nasabah B")
+print("Daftar Antrean:", list(antrean_bank))
+
+# Memproses nasabah terdepan (Dequeue)
+print(f"Sedang dilayani: {antrean_bank.popleft()}")
+print("Sisa Antrean Saat Ini:", list(antrean_bank))`,
+                output1: `Daftar Antrean: ['Nasabah A', 'Nasabah B']
+Sedang dilayani: Nasabah A
+Sisa Antrean Saat Ini: ['Nasabah B']`,
+                code2: `class AntreanBioskop:
+    def __init__(self, kapasitas):
+        self.queue = []
+        self.max = kapasitas
+    def enq(self, nama):
+        if len(self.queue) >= self.max:
+            print(f"Maaf {nama}, antrean loket penuh!")
+        else:
+            self.queue.append(nama)
+            print(f"{nama} masuk barisan loket.")
+
+loket = AntreanBioskop(kapasitas=2)
+loket.enq("Andi")
+loket.enq("Budi")
+loket.enq("Cici")`,
+                output2: `Andi masuk barisan loket.
+Budi masuk barisan loket.
+Maaf Cici, antrean loket penuh!`
+            },
+            deque: {
+                title: "03. Deque (Double-Ended Queue)",
+                teori: "Deque atau dikenal sebagai *Double-Ended Queue* adalah modifikasi struktur data antrean tingkat lanjut yang mematahkan batasan rigid dari Queue standar. Dalam arsitektur Deque, kamu diberikan kebebasan mutlak untuk menyisipkan data baru ataupun menghapus elemen aktif secara simultan dari **dua arah sekaligus**, baik melalui ujung depan (*front*) maupun ujung belakang (*rear*).",
+                code1: `from collections import deque
+
+dq = deque([10, 20])
+print("Awal:", list(dq))
+
+dq.append(30)       # Tambah belakang
+dq.appendleft(5)   # Tambah depan
+print("Setelah Insert 2 Sisi:", list(dq))
+
+dq.pop()            # Hapus belakang
+dq.popleft()        # Hapus depan
+print("Hasil Akhir Operasi:", list(dq))`,
+                output1: `Awal: [10, 20]
+Setelah Insert 2 Sisi: [5, 10, 20, 30]
+Hasil Akhir Operasi: [10, 20]`,
+                code2: `from collections import deque
+
+def cek_palindrom(kata):
+    char_deque = deque(kata.lower().replace(" ", ""))
+    while len(char_deque) > 1:
+        if char_deque.popleft() != char_deque.pop():
+            return False
+    return True
+
+print("Apakah 'Kasur Rusak' Palindrom?:", cek_palindrom("Kasur Rusak"))
+print("Apakah 'Struktur' Palindrom?:", cek_palindrom("Struktur"))`,
+                output2: `Apakah 'Kasur Rusak' Palindrom?: True
+Apakah 'Struktur' Palindrom?: False`
+            },
+            infix: {
+                title: "04. Konversi Notasi Infix",
+                teori: "Notasi aritmatika matematika konvensional yang ditulis manusia disebut **Infix** (contoh: A + B). Kompiler komputer mengubahnya ke notasi **Postfix** (contoh: A B +) di mana operator berada di belakang operand agar urutan pengerjaan operasi matematika menjadi presisi dan mudah diproses CPU tanpa membingungkan tanda kurung.",
+                code1: `def dapatkan_preseden(op):
+    if op in ('+', '-'): return 1
+    if op in ('*', '/'): return 2
+    if op in ('^'): return 3
+    return 0
+
+print("Derajat Prioritas (*):", dapatkan_preseden('*'))
+print("Derajat Prioritas (+):", dapatkan_preseden('+'))`,
+                output1: `Derajat Prioritas (*): 2
+Derajat Prioritas (+): 1`,
+                code2: `def infix_ke_postfix(ekspresi):
+    preseden = {'+':1, '-':1, '*':2, '/':2, '^':3}
+    stack, hasil = [], []
+    for karakter in ekspresi:
+        if karakter.isalnum():
+            hasil.append(karakter)
+        elif karakter == '(':
+            stack.append(karakter)
+        elif karakter == ')':
+            while stack and stack[-1] != '(':
+                hasil.append(stack.pop())
+            stack.pop()
+        else:
+            while stack and stack[-1] != '(' and preseden.get(stack[-1], 0) >= preseden.get(karakter, 0):
+                hasil.append(stack.pop())
+            stack.append(karakter)
+    while stack: hasil.append(stack.pop())
+    return "".join(hasil)
+
+print("Hasil Postfix:", infix_ke_postfix("A*(B+C)-D"))`,
+                output2: `Hasil Postfix: ABC+*D-`
+            },
+            bubble: {
+                title: "05. Bubble Sort (Pengurutan Gelembung)",
+                teori: "Bubble Sort adalah algoritma pengurutan data primitif yang bekerja dengan prinsip pembandingan berpasangan linear. Algoritma ini memindai susunan data dari indeks awal, membandingkan dua elemen yang posisinya saling bersebelahan, lalu menukar posisinya secara instan jika urutan nilainya salah.",
+                code1: `def bubble_sort(data):
+    n = len(data)
+    for i in range(n):
+        for j in range(0, n - i - 1):
+            if data[j] > data[j+1]:
+                data[j], data[j+1] = data[j+1], data[j]
+
+list_angka = [64, 34, 25, 12, 22]
+bubble_sort(list_angka)
+print("Hasil Urut Standar:", list_angka)`,
+                output1: `Hasil Urut Standar: [12, 22, 25, 34, 64]`,
+                code2: `def bubble_sort_opt(data):
+    n = len(data)
+    for i in range(n):
+        swapped = False
+        for j in range(0, n - i - 1):
+            if data[j] > data[j+1]:
+                data[j], data[j+1] = data[j+1], data[j]
+                swapped = True
+        if not swapped: break # Berhenti jika sudah rapi
+
+angka_hampir_urut = [1, 2, 5, 4, 9]
+bubble_sort_opt(angka_hampir_urut)
+print("Hasil Urut Optimasi:", angka_hampir_urut)`,
+                output2: `Hasil Urut Optimasi: [1, 2, 4, 5, 9]`
+            },
+            selection: {
+                title: "06. Selection Sort (Pengurutan Seleksi)",
+                teori: "Selection Sort mengadopsi taktik pemindaian sekuensial yang konsisten. Di setiap siklus perulangan, algoritma akan melacak dan mencari komponen dengan **nilai terkecil (minimum)** di area acak, lalu menukar posisinya ke indeks paling depan.",
+                code1: `def selection_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        min_idx = i
+        for j in range(i+1, n):
+            if arr[j] < arr[min_idx]: min_idx = j
+        arr[i], arr[min_idx] = arr[min_idx], arr[i]
+
+acak = [29, 10, 14, 37, 13]
+selection_sort(acak)
+print("Hasil Selection Sort:", acak)`,
+                output1: `Hasil Selection Sort: [10, 13, 14, 29, 37]`,
+                code2: `def urut_nilai_tertinggi(siswa):
+    n = len(siswa)
+    for i in range(n):
+        max_idx = i
+        for j in range(i+1, n):
+            if siswa[j]['nilai'] > siswa[max_idx]['nilai']: max_idx = j
+        siswa[i], siswa[max_idx] = siswa[max_idx], siswa[i]
+
+data_siswa = [{'nama': 'Karim', 'nilai': 85}, {'nama': 'Abdul', 'nilai': 98}]
+urut_nilai_tertinggi(data_siswa)
+print("Peringkat:", data_siswa)`,
+                output2: `Peringkat: [{'nama': 'Abdul', 'nilai': 98}, {'nama': 'Karim', 'nilai': 85}]`
+            },
+            insertion: {
+                title: "07. Insertion Sort (Pengurutan Sisipan)",
+                teori: "Insertion Sort bekerja dengan cara yang sangat intuitif, mirip dengan cara kita merapikan urutan kartu remi di tangan kita saat bermain game. Elemen disisipkan satu per satu ke posisi yang tepat di antara data yang telah terurut sebelumnya.",
+                code1: `def insertion_sort(arr):
+    for i in range(1, len(arr)):
+        key = arr[i]
+        j = i - 1
+        while j >= 0 and arr[j] > key:
+            arr[j + 1] = arr[j]
+            j -= 1
+        arr[j + 1] = key
+
+data_kartu = [9, 5, 1, 4, 3]
+insertion_sort(data_kartu)
+print("Hasil Insertion Sort:", data_kartu)`,
+                output1: `Hasil Insertion Sort: [1, 3, 4, 5, 9]`,
+                code2: `def insertion_sort_string(arr):
+    for i in range(1, len(arr)):
+        key = arr[i]
+        j = i - 1
+        while j >= 0 and arr[j].lower() > key.lower():
+            arr[j + 1] = arr[j]
+            j -= 1
+        arr[j + 1] = key
+
+nama_buah = ["Mangga", "Apel", "Jeruk"]
+insertion_sort_string(nama_buah)
+print("Abjad Buah:", nama_buah)`,
+                output2: `Abjad Buah: ['Apel', 'Jeruk', 'Mangga']`
+            },
+            merge: {
+                title: "08. Merge Sort (Divide and Conquer)",
+                teori: "Merge Sort adalah algoritma pengurutan modern berkinerja tinggi yang mengimplementasikan paradigma **Divide and Conquer** secara murni. Array besar dibelah rekursif menjadi sub-array hingga berukuran 1 elemen, kemudian digabungkan kembali secara teratur.",
+                code1: `def merge_sort(arr):
+    if len(arr) > 1:
+        mid = len(arr) // 2
+        kiri, kanan = arr[:mid], arr[mid:]
+        merge_sort(kiri)
+        merge_sort(kanan)
+        i = j = k = 0
+        while i < len(kiri) and j < len(kanan):
+            if kiri[i] < kanan[j]: arr[k] = kiri[i]; i += 1
+            else: arr[k] = kanan[j]; j += 1
+            k += 1
+        while i < len(kiri): arr[k] = kiri[i]; i += 1; k += 1
+        while j < len(kanan): arr[k] = kanan[j]; j += 1; k += 1
+
+dataset = [38, 27, 43, 3]
+merge_sort(dataset)
+print("Hasil Akhir:", dataset)`,
+                output1: `Hasil Akhir: [3, 27, 38, 43]`,
+                code2: `def cetak_mid(arr):
+    if len(arr) <= 1: return arr
+    mid = len(arr) // 2
+    print(f"Membelah Array: {arr} -> Kiri: {arr[:mid]}, Kanan: {arr[mid:]}")
+    return arr
+
+cetak_mid([10, 20, 30, 40])`,
+                output2: `Membelah Array: [10, 20, 30, 40] -> Kiri: [10, 20], Kanan: [30, 40]`
+            },
+            quick: {
+                title: "09. Quick Sort (Pengurutan Cepat)",
+                teori: "Menggunakan elemen pivot point penentu (bisa diambil dari tengah atau ujung data). Algoritma kemudian mempartisi data menjadi dua kelompok (lebih kecil dari pivot dan lebih besar dari pivot), lalu mengurutkannya secara rekursif.",
+                code1: `def quick_sort(arr):
+    if len(arr) <= 1: return arr
+    pivot = arr[len(arr) // 2]
+    kiri = [x for x in arr if x < pivot]
+    tengah = [x for x in arr if x == pivot]
+    kanan = [x for x in arr if x > pivot]
+    return quick_sort(kiri) + tengah + quick_sort(kanan)
+
+angka = [10, 7, 8, 9, 1, 5]
+print("Hasil Quick Sort:", quick_sort(angka))`,
+                output1: `Hasil Quick Sort: [1, 5, 7, 8, 9, 10]`,
+                code2: `def partisi(arr, low, high):
+    pivot = arr[high]
+    i = low - 1
+    for j in range(low, high):
+        if arr[j] <= pivot:
+            i += 1
+            arr[i], arr[j] = arr[j], arr[i]
+    arr[i+1], arr[high] = arr[high], arr[i+1]
+    return i + 1
+
+print("Partisi sukses dijalankan.")`,
+                output2: `Partisi sukses dijalankan.`
+            },
+            chaining: {
+                title: "10. Chaining (Collision Handling)",
+                teori: "Metode penanganan bentrokan data (collision) pada Hash Table dengan memanfaatkan struktur sub-list atau linked list internal di setiap indeks slot yang mengalami bentrokan, sehingga data baru berkunci kembar tetap aman terindeks tanpa tertindih.",
+                code1: `class HashChaining:
+    def __init__(self, ukuran):
+        self.size = ukuran
+        self.table = [[] for _ in range(ukuran)]
+    def tambah(self, kunci, nilai):
+        indeks = kunci % self.size
+        self.table[indeks].append((kunci, nilai))
+
+ht = HashChaining(5)
+ht.tambah(10, "Karim")
+ht.tambah(15, "Abdul") # Bentrok di slot 0 (10%5=0 dan 15%5=0)
+print("Isi Slot Indeks 0:", ht.table[0])`,
+                output1: `Isi Slot Indeks 0: [(10, 'Karim'), (15, 'Abdul')]`,
+                code2: `class KamusHash:
+    def __init__(self):
+        self.slots = [[] for _ in range(3)]
+    def simpan(self, key, val):
+        self.slots[len(key) % 3].append([key, val])
+    def cari(self, key):
+        for item in self.slots[len(key) % 3]:
+            if item[0] == key: return item[1]
+        return "Tidak Ada"
+
+db = KamusHash()
+db.simpan("karim", "Asisten")
+print("Hasil Pencarian 'karim':", db.cari("karim"))`,
+                output2: `Hasil Pencarian 'karim': Asisten`
+            },
+            linear: {
+                title: "11. Linear Probing (Open Addressing)",
+                teori: "Teknik penyelesaian tabrakan Hash Table di mana seluruh data disimpan langsung di dalam ruang utama array. Jika suatu indeks memicu tabrakan karena sudah terisi data lain, sistem mencari slot kosong berikutnya berurutan sekuensial (+1).",
+                code1: `class LinearProbing:
+    def __init__(self, size):
+        self.size = size
+        self.table = [None] * size
+    def insert(self, key):
+        idx = key % self.size
+        while self.table[idx] is not None:
+            idx = (idx + 1) % self.size
+        self.table[idx] = key
+        print(f"Key {key} berhasil disimpan pada indeks ke-{idx}")
+
+lp = LinearProbing(3)
+lp.insert(10)
+lp.insert(13) # Bentrok di indeks 1, bergeser mencari slot ke indeks 2`,
+                output1: `Key 10 berhasil disimpan pada indeks ke-1
+Key 13 berhasil disimpan pada indeks ke-2`,
+                code2: `def cari_linear(tabel, kunci):
+    idx = kunci % len(tabel)
+    mulai = idx
+    while tabel[idx] is not None:
+        if tabel[idx] == kunci: return f"Ditemukan di indeks {idx}"
+        idx = (idx + 1) % len(tabel)
+        if idx == mulai: break
+    return "Tidak ditemukan"
+
+mock = [None, 10, 13]
+print(cari_linear(mock, 13))`,
+                output2: `Ditemukan di indeks 2`
+            },
+            quadratic: {
+                title: "12. Quadratic Probing",
+                teori: "Pengembangan Open Addressing untuk meminimalisir penumpukan terpusat data akibat efek Linear Probing. Pencarian slot kosong dilakukan menggunakan kelipatan fungsi kuadratik bertahap melompat ($+1^2, +2^2, +3^2 \dots$).",
+                code1: `class QuadraticProbing:
+    def __init__(self, size):
+        self.size = size
+        self.table = [None] * size
+    def insert(self, key):
+        base = key % self.size
+        i = 0
+        while i < self.size:
+            idx = (base + (i * i)) % self.size
+            if self.table[idx] is None:
+                self.table[idx] = key
+                print(f"Kunci {key} diindeks ke-{idx}")
+                return
+            i += 1
+
+qp = QuadraticProbing(5)
+qp.insert(5)
+qp.insert(10) # Lompat Kuadratik`,
+                output1: `Kunci 5 diindeks ke-0
+Kunci 10 diindeks ke-1`,
+                code2: `def demo_kuadratik(key, size):
+    base = key % size
+    print(f"Indeks dasar awal: {base}")
+    print(f"Lompatan ke-1 (1^2=1): {(base + 1)%size}")
+    print(f"Lompatan ke-2 (2^2=4): {(base + 4)%size}")
+
+demo_kuadratik(10, 7)`,
+                output2: `Indeks dasar awal: 3
+Lompatan ke-1 (1^2=1): 4
+Lompatan ke-2 (2^2=4): 0`
+            },
+            linkedlist: {
+                title: "13. Linked List (Senarai Berantai)",
+                teori: "Struktur data linear dinamis di mana memori dialokasikan tidak berurutan, melainkan berupa rantai simpul terpisah bernama **Node**. Setiap Node memegang nilai data sekaligus alamat referensi pointer ke simpul berikutnya.",
+                code1: `class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+simpul1 = Node("Data Abdul")
+simpul2 = Node("Data Karim")
+simpul1.next = simpul2 # Tautan pointer
+
+print("Simpul 1:", simpul1.data)
+print("Simpul Sambungan Berikutnya:", simpul1.next.data)`,
+                output1: `Simpul 1: Data Abdul
+Simpul Sambungan Berikutnya: Data Karim`,
+                code2: `class LinkedList:
+    def __init__(self):
+        self.head = None
+    def tambah(self, data):
+        baru = Node(data)
+        baru.next = self.head
+        self.head = baru
+    def cetak(self):
+        temp = self.head
+        while temp:
+            print(temp.data, end=" -> ")
+            temp = temp.next
+        print("NULL")
+
+ll = LinkedList()
+ll.tambah("Node B")
+ll.tambah("Node A")
+ll.cetak()`,
+                output2: `Node A -> Node B -> NULL`
+            },
+            tree: {
+                title: "14. Tree (Struktur Pohon Hierarkis)",
+                teori: "Struktur data non-linear bercabang yang merepresentasikan hubungan hierarkis abstrak bertingkat. Susunan dimulai dari simpul induk paling atas yang disebut **Root**, cabang internal, hingga daun (**Leaf**) di ujung luar.",
+                code1: `class NodePohon:
+    def __init__(self, key):
+        self.left = None
+        self.right = None
+        self.val = key
+
+root = NodePohon("Akar Utama (Root)")
+root.left = NodePohon("Anak Kiri")
+root.right = NodePohon("Anak Kanan")
+
+print("Pusat Akar:", root.val)
+print("Cabang Kiri:", root.left.val)`,
+                output1: `Pusat Akar: Akar Utama (Root)
+Cabang Kiri: Anak Kiri`,
+                code2: `def cetak_preorder(node):
+    if node:
+        print(node.val, end=" | ")
+        cetak_preorder(node.left)
+        cetak_preorder(node.right)
+
+print("Alur Jalur Pre-Order:")
+cetak_preorder(root)`,
+                output2: `Alur Jalur Pre-Order:
+Akar Utama (Root) | Anak Kiri | Anak Kanan |`
+            }
+        };
+
+        function openNote(key) {
+            const data = databaseCatatan[key];
+            if (data) {
+                const contentArea = document.getElementById('note-content');
+                contentArea.innerHTML = `
+                    <h2 class="text-3xl font-bold text-white border-b border-slate-700 pb-4 mb-4">${data.title}</h2>
+                    
+                    <div class="space-y-4">
+                        <h4 class="text-indigo-400 font-bold text-xl flex items-center gap-2">📖 Kuliah Teori & Konsep Dasar :</h4>
+                        <p class="text-slate-300 leading-relaxed text-base bg-slate-900/40 p-5 rounded-2xl border border-slate-700/30">${data.teori}</p>
+                    </div>
+
+                    <div class="mt-8 space-y-6">
+                        <h4 class="text-emerald-400 font-bold text-xl flex items-center gap-2">🐍 Implementasi Studi Kasus Python :</h4>
+                        
+                        <div class="space-y-2">
+                            <span class="text-xs text-slate-400 font-semibold tracking-wide uppercase block">Contoh 1: Pendekatan Dasar Operasional</span>
+                            <div class="bg-slate-950 rounded-2xl p-5 border border-slate-800 overflow-x-auto text-emerald-300 text-sm">
+                                <pre><code>${escapeHtml(data.code1)}</code></pre>
+                            </div>
+                            <div class="bg-slate-900 rounded-xl p-4 border border-slate-800 text-slate-300 text-xs">
+                                <span class="text-indigo-400 font-bold block mb-1">🖥️ Hasil Output Program:</span>
+                                <pre><code>${escapeHtml(data.output1)}</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 pt-4 border-t border-slate-800">
+                            <span class="text-xs text-slate-400 font-semibold tracking-wide uppercase block">Contoh 2: Kerangka Arsitektur Terapan</span>
+                            <div class="bg-slate-950 rounded-2xl p-5 border border-slate-800 overflow-x-auto text-emerald-300 text-sm">
+                                <pre><code>${escapeHtml(data.code2)}</code></pre>
+                            </div>
+                            <div class="bg-slate-900 rounded-xl p-4 border border-slate-800 text-slate-300 text-xs">
+                                <span class="text-indigo-400 font-bold block mb-1">🖥️ Hasil Output Program:</span>
+                                <pre><code>${escapeHtml(data.output2)}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('main-menu').classList.add('hidden');
+                document.getElementById('note-viewer').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function closeNote() {
+            document.getElementById('note-viewer').classList.add('hidden');
+            document.getElementById('main-menu').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function escapeHtml(text) {
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
